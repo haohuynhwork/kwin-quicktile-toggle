@@ -1,0 +1,18 @@
+{
+    "KPlugin": {
+        "Id": "restoretiling",
+        "Name": "Quick Tile Toggle",
+        "Description": "Pressing a quick tile shortcut again for the same side restores the window to its size before tiling",
+        "Authors": [
+            {
+                "Name": "Owen"
+            }
+        ],
+        "License": "GPL-2.0-or-later",
+        "Version": "1.0",
+        "Website": "https://github.com/haohuynhwork/kwin-quicktile-toggle",
+        "EnabledByDefault": false
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript"
+}

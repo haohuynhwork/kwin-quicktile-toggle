@@ -40,7 +40,9 @@ service over D-Bus, so they take effect immediately and are saved to
 `~/.config/kglobalshortcutsrc`. It needs a running Plasma session and
 `python3` with the `dbus` module.
 
-Without Python, edit the config file and restart the shortcut service:
+Without Python, edit the config file. On Plasma 6 the shortcut service runs
+inside KWin and may overwrite the file while it runs, so do this from a TTY or
+another session, or log out and back in right after:
 
     for pair in Left:Left Right:Right Up:Top Down:Bottom; do
         arrow=${pair%%:*}; side=${pair##*:}
@@ -51,7 +53,6 @@ Without Python, edit the config file and restart the shortcut service:
         kwriteconfig6 --file kglobalshortcutsrc --group kwin \
             --key "Window Custom Quick Tile $side" "none,none,Custom Quick Tile Window to the $side"
     done
-    systemctl --user restart plasma-kglobalaccel.service
 
 Check the result with:
 

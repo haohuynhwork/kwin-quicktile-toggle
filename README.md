@@ -33,6 +33,30 @@ or set them in System Settings → Keyboard → Shortcuts → KWin: clear
 "Quick Tile Window to the Left/Right/Top/Bottom" (and the "Custom Quick Tile"
 variants), then assign Meta+Arrow to the "Restore Tiling" actions.
 
+### Setting shortcuts from the command line
+
+`setup-shortcuts.sh` changes the shortcuts through KDE's global shortcut
+service over D-Bus, so they take effect immediately and are saved to
+`~/.config/kglobalshortcutsrc`. It needs a running Plasma session and
+`python3` with the `dbus` module.
+
+Without Python, edit the config file and restart the shortcut service:
+
+    for pair in Left:Left Right:Right Up:Top Down:Bottom; do
+        arrow=${pair%%:*}; side=${pair##*:}
+        kwriteconfig6 --file kglobalshortcutsrc --group kwin \
+            --key "RestoreTiling$arrow" "Meta+$arrow,none,Restore Tiling: Tile $side / Restore"
+        kwriteconfig6 --file kglobalshortcutsrc --group kwin \
+            --key "Window Quick Tile $side" "none,Meta+$arrow,Quick Tile Window to the $side"
+        kwriteconfig6 --file kglobalshortcutsrc --group kwin \
+            --key "Window Custom Quick Tile $side" "none,none,Custom Quick Tile Window to the $side"
+    done
+    systemctl --user restart plasma-kglobalaccel.service
+
+Check the result with:
+
+    grep -E "RestoreTiling|Quick Tile (Left|Right|Top|Bottom)=" ~/.config/kglobalshortcutsrc
+
 ## Limitations
 
 Pressing toward a side the window is already tiled to always restores it, so
